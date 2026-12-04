@@ -1,0 +1,14 @@
+# Автозапуск на VPS (Ubuntu/Debian): скопируйте в /etc/systemd/system/, поправьте пути и выполните
+#   sudo systemctl daemon-reload && sudo systemctl enable --now astra-vpn
+[Unit]
+Description=Astra VPN Telegram bot
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/astra_vpn_bot
+ExecStart=/usr/bin/python3 /opt/astra_vpn_bot/main.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

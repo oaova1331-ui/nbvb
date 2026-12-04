@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra VPN — добавить подписку в Happ</title>
+<style>
+ body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1030;color:#fff;font:16px/1.5 system-ui,sans-serif;text-align:center}
+ .c{max-width:420px;padding:28px}
+ h1{font-size:26px;margin:0 0 8px} p{color:#b8c4ff}
+ a.b{display:inline-block;margin-top:14px;padding:14px 26px;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;text-decoration:none;font-weight:700}
+ code{display:block;margin-top:16px;padding:12px;border-radius:10px;background:#151c4a;word-break:break-all;font-size:13px;user-select:all}
+</style></head><body><div class="c">
+<h1>🛡 Astra VPN</h1>
+<p id="t">Открываем Happ и добавляем вашу подписку…</p>
+<a class="b" id="go" href="#">Открыть в Happ</a>
+<code id="k"></code>
+<p style="font-size:13px">Если Happ не открылся — установите его и вставьте ключ вручную.</p>
+</div>
+<script>
+ var u = new URLSearchParams(location.search).get("u") || "";
+ if (u) {
+   var link = "happ://add/" + u;
+   document.getElementById("go").href = link;
+   document.getElementById("k").textContent = u;
+   setTimeout(function(){ location.href = link; }, 400);
+ } else { document.getElementById("t").textContent = "Ключ не найден. Вернитесь в бота."; }
+</script></body></html>

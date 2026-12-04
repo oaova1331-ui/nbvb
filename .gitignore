@@ -1,0 +1,5 @@
+config.py
+*.db
+*.db-*
+__pycache__/
+.venv/
